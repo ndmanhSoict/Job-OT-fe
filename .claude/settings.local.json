@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npx create-vite@latest . --template react-ts)",
+      "Bash(npx create-vite@9 . --template react-ts)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(./node_modules/.bin/tsc --project tsconfig.app.json --noEmit)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\manhs\\\\Desktop\\\\Job-OT\\\\FE\\\\node_modules\" | Select-Object Name | Where-Object { $_.Name -match \"typescript|vite\" })"
+    ]
+  }
+}
