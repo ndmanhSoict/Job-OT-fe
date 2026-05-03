@@ -11,6 +11,8 @@ import {
   deleteIpAssetApi,
   hardDeleteIpAssetApi,
   restoreIpAssetApi,
+  uploadIpAssetDocumentApi,
+  uploadIpAssetImageApi,
 } from '@/api/ipAsset.api';
 import type {
   AssetDocument,
@@ -151,11 +153,45 @@ export const restoreIpAsset = createAsyncThunk(
   'ipAsset/restore',
   async (id: string, { rejectWithValue }) => {
     try {
-      return await restoreIpAssetApi(id);
+      await restoreIpAssetApi(id);
+      return id;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const apiError = error.response?.data as ApiError;
         return rejectWithValue(apiError?.error?.message || 'Có lỗi khi khôi phục');
+      }
+      return rejectWithValue('Lỗi kết nối. Vui lòng thử lại.');
+    }
+  }
+);
+
+export const uploadIpAssetImage = createAsyncThunk(
+  'ipAsset/uploadImage',
+  async (
+    payload: { id: string; file: File; image_type?: string; is_primary?: boolean },
+    { rejectWithValue }
+  ) => {
+    try {
+      return await uploadIpAssetImageApi(payload.id, payload);
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const apiError = error.response?.data as ApiError;
+        return rejectWithValue(apiError?.error?.message || 'Có lỗi khi tải ảnh lên');
+      }
+      return rejectWithValue('Lỗi kết nối. Vui lòng thử lại.');
+    }
+  }
+);
+
+export const uploadIpAssetDocument = createAsyncThunk(
+  'ipAsset/uploadDocument',
+  async (payload: { id: string; file: File; doc_type?: AssetDocument['doc_type'] }, { rejectWithValue }) => {
+    try {
+      return await uploadIpAssetDocumentApi(payload.id, payload);
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const apiError = error.response?.data as ApiError;
+        return rejectWithValue(apiError?.error?.message || 'Có lỗi khi tải tài liệu lên');
       }
       return rejectWithValue('Lỗi kết nối. Vui lòng thử lại.');
     }
@@ -257,12 +293,34 @@ const ipAssetSlice = createSlice({
       .addCase(restoreIpAsset.pending, (state) => {
         state.submitting = true;
       })
-      .addCase(restoreIpAsset.fulfilled, (state, action) => {
+      .addCase(restoreIpAsset.fulfilled, (state) => {
         state.submitting = false;
-        state.detail = action.payload;
-        state.list = state.list.map((item) => (item.id === action.payload.id ? action.payload : item));
       })
       .addCase(restoreIpAsset.rejected, (state, action) => {
+        state.submitting = false;
+        state.error = action.payload as string;
+      })
+      .addCase(uploadIpAssetImage.pending, (state) => {
+        state.submitting = true;
+        state.error = null;
+      })
+      .addCase(uploadIpAssetImage.fulfilled, (state, action) => {
+        state.submitting = false;
+        state.detailImages.unshift(action.payload);
+      })
+      .addCase(uploadIpAssetImage.rejected, (state, action) => {
+        state.submitting = false;
+        state.error = action.payload as string;
+      })
+      .addCase(uploadIpAssetDocument.pending, (state) => {
+        state.submitting = true;
+        state.error = null;
+      })
+      .addCase(uploadIpAssetDocument.fulfilled, (state, action) => {
+        state.submitting = false;
+        state.detailDocuments.unshift(action.payload);
+      })
+      .addCase(uploadIpAssetDocument.rejected, (state, action) => {
         state.submitting = false;
         state.error = action.payload as string;
       });

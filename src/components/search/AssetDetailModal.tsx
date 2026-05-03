@@ -63,6 +63,12 @@ export function AssetDetailModal({
 }: AssetDetailModalProps) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
+  const owners = asset?.owners ?? [];
+  const patentDetail = asset?.patent_detail;
+  const designDetail = asset?.design_detail;
+  const trademarkDetail = asset?.trademark_detail;
+  const giDetail = asset?.gi_detail;
+  const copyrightDetail = asset?.copyright_detail;
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth fullScreen={fullScreen}>
@@ -123,13 +129,13 @@ export function AssetDetailModal({
               <InfoRow label="Người nộp đơn" value={asset.applicant_name} />
             </Grid>
 
-            {asset.owners.length > 0 && (
+            {owners.length > 0 && (
               <>
                 <Divider sx={{ mb: 2 }} />
                 <Typography variant="h6" gutterBottom fontWeight={600}>
                   Chủ đơn / Chủ bằng
                 </Typography>
-                {asset.owners.map((owner, i) => (
+                {owners.map((owner, i) => (
                   <Paper key={i} variant="outlined" sx={{ mb: 1, p: 1.5, borderRadius: 3 }}>
                     <Typography variant="body2" fontWeight={500}>
                       {owner.name}
@@ -144,35 +150,35 @@ export function AssetDetailModal({
               </>
             )}
 
-            {asset.patent_detail && (
+            {patentDetail && (
               <>
                 <Divider sx={{ mb: 2, mt: 2 }} />
                 <Typography variant="h6" gutterBottom fontWeight={600}>
                   Chi tiết Sáng chế
                 </Typography>
                 <Grid container spacing={2}>
-                  <InfoRow label="Mã IPC" value={asset.patent_detail.ipc_codes.join(', ')} />
-                  {asset.patent_detail.inventors.length > 0 && (
+                  <InfoRow label="Mã IPC" value={patentDetail.ipc_codes?.join(', ')} />
+                  {(patentDetail.inventors?.length ?? 0) > 0 && (
                     <InfoRow
                       label="Nhà phát minh"
-                      value={asset.patent_detail.inventors.join(', ')}
+                      value={patentDetail.inventors?.join(', ')}
                     />
                   )}
                 </Grid>
-                {asset.patent_detail.abstract && (
+                {patentDetail.abstract && (
                   <Paper variant="outlined" sx={{ mt: 2, p: 2, borderRadius: 3 }}>
                     <Typography variant="caption" color="text.secondary">
                       Tóm tắt
                     </Typography>
                     <Typography variant="body2" sx={{ mt: 0.5 }}>
-                      {asset.patent_detail.abstract}
+                      {patentDetail.abstract}
                     </Typography>
                   </Paper>
                 )}
               </>
             )}
 
-            {asset.trademark_detail && (
+            {trademarkDetail && (
               <>
                 <Divider sx={{ mb: 2, mt: 2 }} />
                 <Typography variant="h6" gutterBottom fontWeight={600}>
@@ -181,18 +187,18 @@ export function AssetDetailModal({
                 <Grid container spacing={2}>
                   <InfoRow
                     label="Nhóm Nice"
-                    value={asset.trademark_detail.nice_classes.map((n) => `Nhóm ${n}`).join(', ')}
+                    value={trademarkDetail.nice_classes?.map((n) => `Nhóm ${n}`).join(', ')}
                   />
-                  <InfoRow label="Loại nhãn hiệu" value={asset.trademark_detail.trademark_type} />
+                  <InfoRow label="Loại nhãn hiệu" value={trademarkDetail.trademark_type} />
                   <InfoRow
                     label="Mã Vienna"
-                    value={asset.trademark_detail.vienna_codes?.join(', ')}
+                    value={trademarkDetail.vienna_codes?.join(', ')}
                   />
                 </Grid>
               </>
             )}
 
-            {asset.design_detail && (
+            {designDetail && (
               <>
                 <Divider sx={{ mb: 2, mt: 2 }} />
                 <Typography variant="h6" gutterBottom fontWeight={600}>
@@ -201,38 +207,38 @@ export function AssetDetailModal({
                 <Grid container spacing={2}>
                   <InfoRow
                     label="Mã Locarno"
-                    value={asset.design_detail.locarno_codes.join(', ')}
+                    value={designDetail.locarno_codes?.join(', ')}
                   />
-                  <InfoRow label="Sản phẩm áp dụng" value={asset.design_detail.product_description} />
+                  <InfoRow label="Sản phẩm áp dụng" value={designDetail.product_description} />
                 </Grid>
               </>
             )}
 
-            {asset.gi_detail && (
+            {giDetail && (
               <>
                 <Divider sx={{ mb: 2, mt: 2 }} />
                 <Typography variant="h6" gutterBottom fontWeight={600}>
                   Chi tiết Chỉ dẫn địa lý
                 </Typography>
                 <Grid container spacing={2}>
-                  <InfoRow label="Vùng địa lý" value={asset.gi_detail.geographical_area} />
+                  <InfoRow label="Vùng địa lý" value={giDetail.geographical_area} />
                   <InfoRow
                     label="Đặc trưng sản phẩm"
-                    value={asset.gi_detail.product_characteristics}
+                    value={giDetail.product_characteristics}
                   />
                 </Grid>
               </>
             )}
 
-            {asset.copyright_detail && (
+            {copyrightDetail && (
               <>
                 <Divider sx={{ mb: 2, mt: 2 }} />
                 <Typography variant="h6" gutterBottom fontWeight={600}>
                   Chi tiết Quyền tác giả
                 </Typography>
                 <Grid container spacing={2}>
-                  <InfoRow label="Tác giả" value={asset.copyright_detail.authors.join(', ')} />
-                  <InfoRow label="Loại tác phẩm" value={asset.copyright_detail.work_type} />
+                  <InfoRow label="Tác giả" value={copyrightDetail.authors?.join(', ')} />
+                  <InfoRow label="Loại tác phẩm" value={copyrightDetail.work_type} />
                 </Grid>
               </>
             )}
@@ -249,7 +255,7 @@ export function AssetDetailModal({
                       <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 3 }}>
                         <Box
                           component="img"
-                          src={image.url}
+                          src={image.image_url}
                           alt={asset.title}
                           sx={{
                             width: '100%',
@@ -260,7 +266,7 @@ export function AssetDetailModal({
                           }}
                         />
                         <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block' }}>
-                          {image.image_type ?? 'Ảnh tài sản'}
+                          {image.view_angle ?? 'Ảnh tài sản'}
                         </Typography>
                       </Paper>
                     </Grid>
@@ -279,14 +285,14 @@ export function AssetDetailModal({
                   {documents.map((document) => (
                     <Paper key={document.id} variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
                       <Typography variant="body2" fontWeight={600}>
-                        {document.file_name ?? `Tài liệu ${document.id}`}
+                        {document.original_filename ?? `Tài liệu ${document.id}`}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
                         Loại: {document.doc_type ?? 'Khác'}
                       </Typography>
-                      {document.file_url && (
+                      {document.doc_url && (
                         <Typography variant="body2" sx={{ mt: 0.5 }}>
-                          <a href={document.file_url} target="_blank" rel="noreferrer">
+                          <a href={document.doc_url} target="_blank" rel="noreferrer">
                             Mở tài liệu
                           </a>
                         </Typography>

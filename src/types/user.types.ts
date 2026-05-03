@@ -13,11 +13,10 @@ export interface User {
 
 export interface CreateUserPayload {
   username: string;
-  email: string;
+  email?: string;
   password: string;
   full_name: string;
   role: UserRole;
-  is_active?: boolean;
 }
 
 export interface UpdateUserPayload {

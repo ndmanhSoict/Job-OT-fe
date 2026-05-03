@@ -1,4 +1,4 @@
-import { Box, Grid, Pagination, Paper, Skeleton, Stack, Typography } from '@mui/material';
+import { Box, Chip, Grid, Pagination, Paper, Skeleton, Stack, Typography } from '@mui/material';
 import type { IpAssetSummary } from '@/types/ipAsset.types';
 import type { PaginationMeta } from '@/types/api.types';
 import { SearchResultCard } from './SearchResultCard';
@@ -67,10 +67,23 @@ export function SearchResultList({
             background: 'linear-gradient(180deg, #FFFFFF 0%, #FBFCFE 100%)',
           }}
         >
-          <Typography variant="body2" color="text.secondary">
-            Tìm thấy <strong>{meta.total}</strong> kết quả. Trang hiện tại: <strong>{meta.page}</strong> /{' '}
-            <strong>{meta.totalPages}</strong>.
-          </Typography>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={1.5}
+            justifyContent="space-between"
+            alignItems={{ xs: 'flex-start', sm: 'center' }}
+          >
+            <Box>
+              <Typography variant="subtitle1" fontWeight={700}>
+                Kết quả tra cứu
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Tìm thấy <strong>{meta.total}</strong> hồ sơ phù hợp. Trang <strong>{meta.page}</strong> trên{' '}
+                <strong>{meta.totalPages}</strong>.
+              </Typography>
+            </Box>
+            <Chip label={`${results.length} hồ sơ đang hiển thị`} size="small" color="primary" variant="outlined" />
+          </Stack>
         </Paper>
       )}
       <Grid container spacing={{ xs: 1, sm: 2 }}>

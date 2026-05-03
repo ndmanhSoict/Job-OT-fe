@@ -37,8 +37,8 @@ export async function deleteUserApi(id: string): Promise<void> {
   await api.delete(`/users/${id}`);
 }
 
-export async function toggleUserActiveApi(id: string): Promise<User> {
-  const res = await api.patch<ApiSuccess<User>>(`/users/${id}/toggle-active`);
+export async function toggleUserActiveApi(id: string): Promise<{ is_active: boolean }> {
+  const res = await api.patch<ApiSuccess<{ is_active: boolean }>>(`/users/${id}/toggle-active`);
   return res.data.data;
 }
 

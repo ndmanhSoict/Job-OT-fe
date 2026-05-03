@@ -26,8 +26,8 @@ export function HomePage() {
   const { data: stats, loading } = useAppSelector((state) => state.stats);
 
   useEffect(() => {
-    dispatch(fetchStats());
-  }, [dispatch]);
+    if (!stats) dispatch(fetchStats());
+  }, [dispatch, stats]);
 
   return (
     <Box>

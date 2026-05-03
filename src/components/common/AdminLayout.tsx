@@ -25,6 +25,9 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import GavelIcon from '@mui/icons-material/Gavel';
 import PeopleIcon from '@mui/icons-material/People';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import BusinessIcon from '@mui/icons-material/Business';
+import PersonIcon from '@mui/icons-material/Person';
+import NatureIcon from '@mui/icons-material/Nature';
 import { ROUTES } from '@/router/routes';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -34,6 +37,9 @@ const navItems = [
   { label: 'Dashboard', icon: <DashboardIcon />, path: ROUTES.ADMIN_DASHBOARD },
   { label: 'Danh sách tài sản', icon: <GavelIcon />, path: ROUTES.ADMIN_ASSETS },
   { label: 'Thêm tài sản mới', icon: <AddCircleOutlineIcon />, path: ROUTES.ADMIN_ASSETS_CREATE },
+  { label: 'Tổ chức', icon: <BusinessIcon />, path: ROUTES.ADMIN_ORGANIZATIONS },
+  { label: 'Cá nhân', icon: <PersonIcon />, path: ROUTES.ADMIN_PERSONS },
+  { label: 'Làng nghề', icon: <NatureIcon />, path: ROUTES.ADMIN_CRAFT_VILLAGES },
 ];
 
 const adminNavItems = [
@@ -166,7 +172,7 @@ export function AdminLayout() {
           flexGrow: 1,
           p: { xs: 2, md: 3 },
           mt: 8,
-          ml: !isMobile && drawerOpen ? `${DRAWER_WIDTH}px` : 0,
+          // ml: !isMobile && drawerOpen ? `${DRAWER_WIDTH}px` : 0,
           transition: 'margin 0.2s',
           minHeight: 'calc(100vh - 64px)',
           background:

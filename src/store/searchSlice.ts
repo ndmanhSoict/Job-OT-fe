@@ -1,6 +1,10 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { fetchIpAssetsApi } from '@/api/ipAsset.api';
+import { fetchDesignsApi } from '@/api/design.api';
+import { fetchPatentsApi } from '@/api/patent.api';
+import { searchFullTextApi } from '@/api/search.api';
+import { fetchTrademarksApi } from '@/api/trademark.api';
 import type { IpAssetSummary, QueryIpAssetParams } from '@/types/ipAsset.types';
 import type { ApiError, PaginationMeta } from '@/types/api.types';
 
@@ -26,7 +30,22 @@ export const searchAssets = createAsyncThunk(
   'search/searchAssets',
   async (params: QueryIpAssetParams, { rejectWithValue }) => {
     try {
-      return await fetchIpAssetsApi(params);
+      // Typed searches always go through /ip-assets so ALL filter params are sent correctly
+      // (application_number, applicant_name, grant_number, ipc_code, dates, etc.)
+      if (params.asset_type === 'patent') {
+        return await fetchPatentsApi(params);
+      }
+
+      if (params.asset_type === 'design') {
+        return await fetchDesignsApi(params);
+      }
+
+      if (params.asset_type === 'trademark') {
+        return await fetchTrademarksApi(params);
+      }
+
+      // General search (no asset_type) → use /search for full-text + facets
+      return await searchFullTextApi(params);
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const apiError = error.response?.data as ApiError;

@@ -10,4 +10,7 @@ export const ROUTES = {
   ADMIN_ASSETS_CREATE: '/admin/ip-assets/create',
   ADMIN_ASSETS_EDIT: '/admin/ip-assets/:id/edit',
   ADMIN_USERS: '/admin/users',
+  ADMIN_ORGANIZATIONS: '/admin/organizations',
+  ADMIN_PERSONS: '/admin/persons',
+  ADMIN_CRAFT_VILLAGES: '/admin/craft-villages',
 } as const;

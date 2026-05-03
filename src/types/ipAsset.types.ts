@@ -48,6 +48,7 @@ export interface IpAssetSummary {
   application_date?: string;
   grant_number?: string;
   grant_date?: string;
+  expiry_date?: string;
   thumbnail_url?: string;
   applicant_name?: string;
   province_code?: string;
@@ -136,18 +137,28 @@ export interface IpAssetFormData {
 
 export interface AssetImage {
   id: string;
-  url: string;
-  image_type?: string;
+  asset_id?: string;
+  image_url: string;
+  original_filename?: string;
+  mime_type?: string;
+  file_size?: number;
+  view_angle?: 'logo' | 'main' | 'front' | 'back' | 'top' | 'bottom' | 'side_left' | 'side_right' | 'perspective' | 'cross_section' | 'detail' | 'other' | null;
+  sort_order?: number;
   is_primary?: boolean;
-  [key: string]: unknown;
+  created_at?: string;
+  uploaded_by?: string | null;
 }
 
 export interface AssetDocument {
   id: string;
-  file_name?: string;
-  file_url?: string;
+  asset_id?: string;
+  doc_url: string;
   doc_type?: 'description' | 'claim' | 'work_sample' | 'certificate' | 'other';
-  [key: string]: unknown;
+  original_filename?: string;
+  mime_type?: string;
+  file_size?: number;
+  created_at?: string;
+  uploaded_by?: string | null;
 }
 
 export interface LinkCraftVillagePayload {

@@ -43,10 +43,9 @@ import { useDebounce } from '@/hooks/useDebounce';
 const createSchema = z.object({
   username: z.string().min(3, 'Tối thiểu 3 ký tự'),
   full_name: z.string().min(1, 'Họ tên không được để trống'),
-  email: z.string().email('Email không hợp lệ'),
-  password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
+  email: z.string().email('Email không hợp lệ').optional().or(z.literal('')),
+  password: z.string().min(8, 'Mật khẩu tối thiểu 8 ký tự'),
   role: z.enum(['admin', 'staff']),
-  is_active: z.boolean(),
 });
 
 const editSchema = z.object({
@@ -59,7 +58,7 @@ const editSchema = z.object({
 type CreateFormData = z.infer<typeof createSchema>;
 type EditFormData = z.infer<typeof editSchema>;
 const resetPasswordSchema = z.object({
-  new_password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
+  new_password: z.string().min(8, 'Mật khẩu tối thiểu 8 ký tự'),
 });
 type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
 
@@ -85,7 +84,7 @@ export function UserManagePage() {
 
   const createForm = useForm<CreateFormData>({
     resolver: zodResolver(createSchema),
-    defaultValues: { role: 'staff', is_active: true },
+    defaultValues: { role: 'staff', email: '' },
   });
 
   const editForm = useForm<EditFormData>({
@@ -100,7 +99,6 @@ export function UserManagePage() {
     setEditTarget(null);
     createForm.reset({
       role: 'staff',
-      is_active: true,
       username: '',
       full_name: '',
       email: '',
@@ -121,12 +119,20 @@ export function UserManagePage() {
   };
 
   const handleSubmitCreate = async (data: CreateFormData) => {
-    const result = await dispatch(createUser(data));
+    const payload = {
+      username: data.username,
+      full_name: data.full_name,
+      email: data.email || undefined,
+      password: data.password,
+      role: data.role,
+    };
+
+    const result = await dispatch(createUser(payload));
     if (createUser.fulfilled.match(result)) {
       dispatch(showSnackbar({ message: 'Đã tạo tài khoản', severity: 'success' }));
       setDialogOpen(false);
     } else {
-      dispatch(showSnackbar({ message: 'Tạo tài khoản thất bại', severity: 'error' }));
+      dispatch(showSnackbar({ message: String(result.payload ?? 'Tạo tài khoản thất bại'), severity: 'error' }));
     }
   };
 

@@ -2,6 +2,7 @@ export interface ApiSuccess<T> {
   success: true;
   data: T;
   meta?: PaginationMeta;
+  facets?: Record<string, Record<string, number>>;
 }
 
 export interface ApiError {

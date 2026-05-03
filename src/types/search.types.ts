@@ -29,7 +29,7 @@ export interface SearchResponse {
 
 export interface SearchSuggestItem {
   id?: string;
-  text: string;
+  title: string;
   asset_type?: AssetType;
 }
 

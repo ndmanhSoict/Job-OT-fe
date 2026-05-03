@@ -1,11 +1,13 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 import {
+  fetchCopyrightWorkTypesApi,
   fetchDistrictsApi,
   fetchIpcCodesApi,
   fetchLocarnoCodesApi,
   fetchNiceClassesApi,
   fetchProvincesApi,
+  fetchViennaCodesApi,
 } from '@/api/reference.api';
 import type { ApiError } from '@/types/api.types';
 import type { ReferenceItem } from '@/types/reference.types';
@@ -16,6 +18,8 @@ interface ReferenceState {
   ipcCodes: ReferenceItem[];
   locarnoCodes: ReferenceItem[];
   niceClasses: ReferenceItem[];
+  viennaCodes: ReferenceItem[];
+  copyrightWorkTypes: ReferenceItem[];
   loading: boolean;
   error: string | null;
 }
@@ -26,6 +30,8 @@ const initialState: ReferenceState = {
   ipcCodes: [],
   locarnoCodes: [],
   niceClasses: [],
+  viennaCodes: [],
+  copyrightWorkTypes: [],
   loading: false,
   error: null,
 };
@@ -87,6 +93,25 @@ export const fetchNiceClasses = createAsyncThunk('reference/fetchNiceClasses', a
   }
 });
 
+export const fetchViennaCodes = createAsyncThunk('reference/fetchViennaCodes', async (_, { rejectWithValue }) => {
+  try {
+    return await fetchViennaCodesApi();
+  } catch (error) {
+    return rejectWithValue(parseError(error, 'Không thể tải danh sách Vienna'));
+  }
+});
+
+export const fetchCopyrightWorkTypes = createAsyncThunk(
+  'reference/fetchCopyrightWorkTypes',
+  async (_, { rejectWithValue }) => {
+    try {
+      return await fetchCopyrightWorkTypesApi();
+    } catch (error) {
+      return rejectWithValue(parseError(error, 'Không thể tải loại hình tác phẩm'));
+    }
+  }
+);
+
 const referenceSlice = createSlice({
   name: 'reference',
   initialState,
@@ -116,6 +141,12 @@ const referenceSlice = createSlice({
       })
       .addCase(fetchNiceClasses.fulfilled, (state, action) => {
         state.niceClasses = action.payload;
+      })
+      .addCase(fetchViennaCodes.fulfilled, (state, action) => {
+        state.viennaCodes = action.payload;
+      })
+      .addCase(fetchCopyrightWorkTypes.fulfilled, (state, action) => {
+        state.copyrightWorkTypes = action.payload;
       });
   },
 });

@@ -98,7 +98,8 @@ export const toggleUserActive = createAsyncThunk(
   'user/toggleActive',
   async (id: string, { rejectWithValue }) => {
     try {
-      return await toggleUserActiveApi(id);
+      const result = await toggleUserActiveApi(id);
+      return { id, is_active: result.is_active };
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const apiError = error.response?.data as ApiError;
@@ -192,7 +193,7 @@ const userSlice = createSlice({
       .addCase(toggleUserActive.fulfilled, (state, action) => {
         state.submitting = false;
         const idx = state.list.findIndex((u) => u.id === action.payload.id);
-        if (idx !== -1) state.list[idx] = action.payload;
+        if (idx !== -1) state.list[idx].is_active = action.payload.is_active;
       })
       .addCase(toggleUserActive.rejected, (state, action) => {
         state.submitting = false;

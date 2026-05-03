@@ -16,6 +16,9 @@ const DashboardPage = lazy(() => import('@/pages/admin/DashboardPage').then((m) 
 const IpAssetListPage = lazy(() => import('@/pages/admin/IpAssetListPage').then((m) => ({ default: m.IpAssetListPage })));
 const IpAssetFormPage = lazy(() => import('@/pages/admin/IpAssetFormPage').then((m) => ({ default: m.IpAssetFormPage })));
 const UserManagePage = lazy(() => import('@/pages/admin/UserManagePage').then((m) => ({ default: m.UserManagePage })));
+const OrganizationPage = lazy(() => import('@/pages/admin/OrganizationPage').then((m) => ({ default: m.OrganizationPage })));
+const PersonPage = lazy(() => import('@/pages/admin/PersonPage').then((m) => ({ default: m.PersonPage })));
+const CraftVillagePage = lazy(() => import('@/pages/admin/CraftVillagePage').then((m) => ({ default: m.CraftVillagePage })));
 
 function PageLoader() {
   return (
@@ -45,6 +48,9 @@ export function AppRouter() {
             <Route path={ROUTES.ADMIN_ASSETS} element={<IpAssetListPage />} />
             <Route path={ROUTES.ADMIN_ASSETS_CREATE} element={<IpAssetFormPage />} />
             <Route path={ROUTES.ADMIN_ASSETS_EDIT} element={<IpAssetFormPage />} />
+            <Route path={ROUTES.ADMIN_ORGANIZATIONS} element={<OrganizationPage />} />
+            <Route path={ROUTES.ADMIN_PERSONS} element={<PersonPage />} />
+            <Route path={ROUTES.ADMIN_CRAFT_VILLAGES} element={<CraftVillagePage />} />
             <Route element={<ProtectedRoute requiredRole="admin" />}>
               <Route path={ROUTES.ADMIN_USERS} element={<UserManagePage />} />
             </Route>

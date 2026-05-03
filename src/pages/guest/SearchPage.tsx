@@ -76,6 +76,11 @@ export function SearchPage() {
             Tìm kiếm theo từng chuyên ngành để xem hồ sơ sáng chế, kiểu dáng công nghiệp và
             nhãn hiệu đã được cập nhật trong hệ thống SHTT Bắc Ninh.
           </Typography>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ mt: 2.5 }}>
+            <Chip label="Gợi ý tự động theo từ khóa" sx={{ bgcolor: 'rgba(255,255,255,0.14)', color: 'white' }} />
+            <Chip label="Lọc theo địa bàn và thời gian" sx={{ bgcolor: 'rgba(255,255,255,0.14)', color: 'white' }} />
+            <Chip label="Mở chi tiết ngay trên trang" sx={{ bgcolor: 'rgba(255,255,255,0.14)', color: 'white' }} />
+          </Stack>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 3 }}>
             {loading ? (
               Array.from({ length: 3 }).map((_, index) => (
@@ -116,51 +121,52 @@ export function SearchPage() {
         </Box>
 
         <Grid container spacing={3}>
-        {categories.map((cat) => (
-          <Grid item xs={12} sm={4} key={cat.label}>
-            <Card
-              elevation={0}
-              variant="outlined"
-              sx={{
-                height: '100%',
-                borderRadius: 4,
-                overflow: 'hidden',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: '0 18px 40px rgba(17,82,150,0.12)',
-                },
-              }}
-            >
-              <CardActionArea onClick={() => navigate(cat.path)} sx={{ height: '100%' }}>
-                <CardContent sx={{ textAlign: 'left', py: 4, px: 3 }}>
-                  <Box
-                    sx={{
-                      width: 72,
-                      height: 72,
-                      display: 'grid',
-                      placeItems: 'center',
-                      borderRadius: 3,
-                      mb: 2.5,
-                      bgcolor: 'rgba(21,101,192,0.08)',
-                    }}
-                  >
-                    {cat.icon}
-                  </Box>
-                  <Typography variant="h6" gutterBottom fontWeight={600}>
-                    {cat.label}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {cat.description}
-                  </Typography>
-                  <Typography variant="body2" color="primary.main" sx={{ mt: 2, fontWeight: 700 }}>
-                    Bắt đầu tra cứu
-                  </Typography>
-                </CardContent>
-              </CardActionArea>
-            </Card>
-          </Grid>
-        ))}
+          {categories.map((cat) => (
+            <Grid item xs={12} sm={4} key={cat.label}>
+              <Card
+                elevation={0}
+                variant="outlined"
+                sx={{
+                  height: '100%',
+                  borderRadius: 4,
+                  overflow: 'hidden',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  background: 'linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%)',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    boxShadow: '0 18px 40px rgba(17,82,150,0.12)',
+                  },
+                }}
+              >
+                <CardActionArea onClick={() => navigate(cat.path)} sx={{ height: '100%' }}>
+                  <CardContent sx={{ textAlign: 'left', py: 4, px: 3 }}>
+                    <Box
+                      sx={{
+                        width: 72,
+                        height: 72,
+                        display: 'grid',
+                        placeItems: 'center',
+                        borderRadius: 3,
+                        mb: 2.5,
+                        bgcolor: 'rgba(21,101,192,0.08)',
+                      }}
+                    >
+                      {cat.icon}
+                    </Box>
+                    <Typography variant="h6" gutterBottom fontWeight={700}>
+                      {cat.label}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {cat.description}
+                    </Typography>
+                    <Typography variant="body2" color="primary.main" sx={{ mt: 2, fontWeight: 700 }}>
+                      Bắt đầu tra cứu
+                    </Typography>
+                  </CardContent>
+                </CardActionArea>
+              </Card>
+            </Grid>
+          ))}
         </Grid>
       </Container>
     </Box>

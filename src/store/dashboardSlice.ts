@@ -15,6 +15,7 @@ import type {
 } from '@/types/dashboard.types';
 import type { ApiError } from '@/types/api.types';
 import type { IpAssetSummary } from '@/types/ipAsset.types';
+import type { MonthlyGrant, YearlyRegistration } from '@/types/stats.types';
 
 interface DashboardState {
   stats: DashboardStats | null;
@@ -44,19 +45,71 @@ function parseError(error: unknown, fallback: string) {
   return 'Lỗi kết nối. Vui lòng thử lại.';
 }
 
+function buildMonthlyGrants(timeline: TimelinePoint[]): MonthlyGrant[] {
+  const monthlyMap = new Map<number, number>();
+
+  timeline.forEach((item) => {
+    const match = item.period.match(/^(\d{4})-(\d{2})$/);
+    if (!match) return;
+
+    const month = Number.parseInt(match[2], 10);
+    if (month >= 1 && month <= 12) {
+      monthlyMap.set(month, item.grants);
+    }
+  });
+
+  return Array.from({ length: 12 }, (_, index) => ({
+    month: index + 1,
+    count: monthlyMap.get(index + 1) ?? 0,
+  }));
+}
+
+function buildYearlyRegistrations(
+  years: number[],
+  timelinesByYear: TimelinePoint[][]
+): YearlyRegistration[] {
+  return years.map((year, index) => ({
+    year,
+    count: timelinesByYear[index]?.reduce((sum, item) => sum + item.applications, 0) ?? 0,
+  }));
+}
+
+function buildNewThisMonth(timeline: TimelinePoint[]): number {
+  const now = new Date();
+  const currentMonth = now.getMonth() + 1;
+
+  const currentMonthPoint = timeline.find((item) => {
+    const match = item.period.match(/^(\d{4})-(\d{2})$/);
+    return match ? Number.parseInt(match[2], 10) === currentMonth : false;
+  });
+
+  return currentMonthPoint?.applications ?? 0;
+}
+
 export const fetchDashboardOverview = createAsyncThunk(
   'dashboard/fetchOverview',
   async (_, { rejectWithValue }) => {
     try {
-      const [stats, expiring, timeline, topApplicants, topGroups] = await Promise.all([
+      const currentYear = new Date().getFullYear();
+      const years = Array.from({ length: 5 }, (_, index) => currentYear - 4 + index);
+
+      const [stats, expiring, timeline, topApplicants, topGroups, timelinesByYear] = await Promise.all([
         fetchDashboardStatsApi(),
         fetchExpiringAssetsApi({ days: 90 }),
         fetchDashboardTimelineApi({ groupBy: 'month' }),
         fetchTopApplicantsApi({ limit: 5 }),
         fetchTopGroupsApi({ limit: 5 }),
+        Promise.all(years.map((year) => fetchDashboardTimelineApi({ year, groupBy: 'month' }))),
       ]);
 
-      return { stats, expiring, timeline, topApplicants, topGroups };
+      const enrichedStats: DashboardStats = {
+        ...stats,
+        new_this_month: buildNewThisMonth(timeline),
+        monthly_grants: buildMonthlyGrants(timeline),
+        yearly_registrations: buildYearlyRegistrations(years, timelinesByYear),
+      };
+
+      return { stats: enrichedStats, expiring, timeline, topApplicants, topGroups };
     } catch (error) {
       return rejectWithValue(parseError(error, 'Không thể tải dữ liệu dashboard'));
     }
